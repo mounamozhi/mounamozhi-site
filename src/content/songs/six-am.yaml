@@ -1,0 +1,10 @@
+thinai: paalai
+tempo: drive
+duration: "3:40"
+poem: six-am-bus
+credit: "Words by Mounamozhi. Music made with an AI tool (name it here once chosen)."
+sample: true
+title: { ta: ஆறு மணி பஸ், en: The 6 am bus, rom: Aaru mani bus }
+lyrics:
+  ta: [ஆறு மணி பஸ்ஸில், அம்மா கட்டிய இட்லி, இன்னும் சூடாக இருந்தது, ஊர் தான் ஆறிப்போனது]
+  rom: [Aaru mani bus-il, amma kattiya idli, innum soodaaga irundhadhu, Oor thaan aaripponadhu]

@@ -1,0 +1,21 @@
+thinai: mullai
+answers: how-long-wait
+date: 2026-12-20
+readTime: 15 sec
+sample: true
+lines:
+  ta:
+    - typing… என்று
+    - மூன்று புள்ளிகள்.
+    - ஒரு யுகம்
+    - அந்த மூன்றுக்குள்.
+  en:
+    - typing…
+    - three dots.
+    - A whole age
+    - inside those three.
+  rom:
+    - typing… endru
+    - moondru pulligal.
+    - Oru yugam
+    - andha moondrukkul.

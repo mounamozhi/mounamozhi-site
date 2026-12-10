@@ -1,0 +1,86 @@
+# Pages CMS config (https://pagescms.org). Sign in with GitHub there, pick this repo,
+# and you get simple forms for everything below. No code needed to publish.
+media:
+  input: public/media
+  output: /media
+content:
+  - name: questions
+    label: Questions (the heart of the site)
+    type: collection
+    path: src/content/questions
+    format: yaml
+    filename: "{fields.slug}.yaml"
+    view: { fields: [text.ta, date, featured] }
+    fields:
+      - { name: text, label: Question, type: object, fields: [
+          { name: ta, label: Tamil, type: string, required: true },
+          { name: hi, label: Hindi, type: string },
+          { name: en, label: English, type: string },
+          { name: rom, label: Tamil in Roman letters, type: string } ] }
+      - { name: thinai, label: Thinai, type: reference, options: { collection: thinai, value: "{path}", label: "{name.ta}" } }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: featured, label: "Show on home page (only one at a time)", type: boolean }
+      - { name: week, label: Week number, type: number }
+      - { name: open, label: Still taking answers, type: boolean, default: true }
+      - { name: answerCount, label: Answers so far, type: number }
+  - name: poems
+    label: Poems
+    type: collection
+    path: src/content/poems
+    format: yaml
+    view: { fields: [date, thinai] }
+    fields:
+      - { name: thinai, label: Thinai, type: reference, options: { collection: thinai } }
+      - { name: answers, label: Question it answers, type: reference, options: { collection: questions, label: "{text.ta}" } }
+      - { name: date, label: Date, type: date }
+      - { name: readTime, label: Read time, type: string, default: "40 sec" }
+      - { name: lines, label: Lines, type: object, fields: [
+          { name: ta, label: Tamil (one line per row), type: string, list: true, required: true },
+          { name: hi, label: Hindi (written by hand, never machine-translated), type: string, list: true },
+          { name: en, label: English, type: string, list: true },
+          { name: rom, label: Tamil in Roman letters, type: string, list: true } ] }
+      - { name: twin, label: Classical twin, type: reference, options: { collection: classics } }
+      - { name: song, label: Song, type: reference, options: { collection: songs } }
+      - { name: series, label: Series, type: string }
+      - { name: sample, label: Placeholder, type: boolean }
+  - name: answers
+    label: Picked reader answers
+    type: collection
+    path: src/content/answers
+    format: yaml
+    fields:
+      - { name: question, label: Question, type: reference, options: { collection: questions, label: "{text.ta}" } }
+      - { name: handle, label: Name or handle, type: string }
+      - { name: text, label: Answer, type: text }
+      - { name: lang, label: Language, type: select, options: { values: [ta, hi, en, rom] } }
+      - { name: date, label: Date, type: date }
+  - name: classics
+    label: Classical verses
+    type: collection
+    path: src/content/classics
+    format: yaml
+    fields:
+      - { name: work, label: Work, type: string }
+      - { name: number, label: Number, type: string }
+      - { name: language, label: Original language code, type: string }
+      - { name: lines, label: Original lines, type: string, list: true }
+      - { name: rom, label: Roman letters, type: string, list: true }
+      - { name: source, label: Source / edition, type: string, required: true }
+  - name: songs
+    label: Songs
+    type: collection
+    path: src/content/songs
+    format: yaml
+    fields:
+      - { name: tempo, label: Tempo, type: select, options: { values: [slow, walk, drive] } }
+      - { name: duration, label: Duration, type: string }
+      - { name: src, label: Audio file, type: file }
+      - { name: credit, label: AI credit (name the tool), type: string, required: true }
+  - name: books
+    label: Books
+    type: collection
+    path: src/content/books
+    format: yaml
+    fields:
+      - { name: order, label: Order, type: number }
+      - { name: tagline, label: Tagline, type: string }

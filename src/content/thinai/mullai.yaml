@@ -1,0 +1,6 @@
+order: 2
+name: { ta: முல்லை, hi: मुल्लै, en: Mullai, rom: Mullai }
+feeling: { ta: காத்திருப்பு, hi: इंतज़ार, en: Waiting, rom: Kaaththiruppu }
+scene: { ta: "typing… என்ற மூன்று புள்ளிகள்", hi: "typing… के तीन बिंदु", en: "the three dots of typing…", rom: "typing… endra moondru pulligal" }
+colour: "#7FA58C"
+ground: "#18241D"

@@ -1,0 +1,8 @@
+order: 1
+language: en
+title: { display: The Middle Code, en: The Middle Code }
+tagline: "Not every battlefield leaves blood - some leave questions."
+question: { en: "Which battle left you with questions, not scars?" }
+links:
+  - { shop: Amazon, url: "https://www.amazon.in/dp/9367072864" }
+  - { shop: Flipkart, url: "https://www.flipkart.com/middle-code-not-every-battlefield-leaves-blood-some-leave-questions/p/itmed02cf6c27741?pid=9789367072868" }

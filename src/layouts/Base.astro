@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import T from '../components/T.astro';
+import Glyph from '../components/Glyph.astro';
+import { ui, LANGS, TOGGLE } from '../data/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  ground?: string; // thinai background tone
+  accent?: string; // thinai accent
+  nav?: 'q' | 'moods' | 'listen' | 'commons' | '';
+}
+const { title, description = 'மௌனம் கேட்கும் கேள்விகள் · Questions silence asks', ground = '#0F0E0C', accent = '#B9AEE0', nav = '' } = Astro.props;
+const preview = import.meta.env.MM_PREVIEW === '1' || process.env.MM_PREVIEW === '1';
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: 'q', href: '/', label: ui.q, icon: 'M8 9a4 4 0 1 1 5 3.9V15', dot: true },
+  { id: 'moods', href: '/thinai/', label: ui.moods, icon: 'M2 18 8 8l4 6 3-4 7 8z' },
+  { id: 'listen', href: '/listen/', label: ui.listen, icon: 'M4 12v3M8 8v10M12 5v14M16 9v8M20 11v3' },
+  { id: 'commons', href: '/ambalam/', label: ui.commons, icon: '' },
+];
+---
+<!doctype html>
+<html lang="ta" data-lang="ta" data-mode="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · மௌனமொழி</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0F0E0C" />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Google serves these split by script (unicode-range), so a Hindi reader never downloads Tamil glyphs. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300..700&family=Anek+Devanagari:wght@300..700&family=Anek+Latin:wght@300..700&family=Noto+Serif+Tamil:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" />
+  <script is:inline>
+    // Before paint: the reader's language and mode, remembered on this device only.
+    (function () {
+      var d = document.documentElement, l = null, m = null;
+      try { var q = new URLSearchParams(location.search).get('l'); if (q) localStorage.setItem('mm-lang', q); l = localStorage.getItem('mm-lang'); m = localStorage.getItem('mm-mode'); } catch (e) {}
+      if (['ta','hi','en','rom'].indexOf(l) > -1) { d.dataset.lang = l; d.lang = { ta:'ta', hi:'hi', en:'en', rom:'ta-Latn' }[l]; }
+      if (m === 'morning') d.dataset.mode = 'morning';
+    })();
+  </script>
+  {!preview && <ClientRouter fallback="swap" />}
+</head>
+<body style={`--ground:${ground};--accent:${accent}`}>
+  <header class="top">
+    <a href="/" class="mark" aria-label="Mounamozhi home">
+      <Glyph />
+      <span class="word l-ta-only" lang="ta">மௌனம்&nbsp;&nbsp;மொழி</span>
+      <span class="word l-hi-only" lang="hi">मौन&nbsp;&nbsp;मोऴि</span>
+      <span class="word l-lat-only" lang="en">mounamozhi</span>
+    </a>
+    <div class="right">
+      <div class="langs" role="group" aria-label="Language">
+        {LANGS.map((l) => <button type="button" data-action="lang" data-l={l} aria-label={TOGGLE[l].name} class={`lk lk-${l}`}>{TOGGLE[l].key}</button>)}
+      </div>
+      <button type="button" class="menu-btn" data-action="menu" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10" /></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="drawer" id="drawer" hidden aria-label="More">
+    <a href="/shelf/"><T v={ui.shelf} ui /></a>
+    <a href="/about/"><T v={ui.who} ui /></a>
+    <a href="/about/#letter"><T v={ui.letter} ui /></a>
+    <button type="button" data-action="mode"><T v={ui.morning} ui /></button>
+  </nav>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <div class="mini" id="mini" hidden transition:persist="mini-player">
+    <div class="mini-text"><span class="mini-title"></span><span class="mini-lyric"></span></div>
+    <button type="button" class="round" data-action="mini-toggle" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M7 5v14l11-7z" /></svg></button>
+    <audio preload="none"></audio>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    {tabs.map((t) => (
+      <a href={t.href} class:list={{ on: nav === t.id }} aria-current={nav === t.id ? 'page' : undefined}>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          {t.icon ? <path d={t.icon} /> : <><circle cx="12" cy="6" r="2.4" class="fill" /><circle cx="6" cy="17" r="2.4" class="fill" /><circle cx="18" cy="17" r="2.4" class="fill" /></>}
+          {t.dot && <circle cx="13" cy="19" r="1.2" class="fill" />}
+        </svg>
+        <T v={t.label} ui />
+      </a>
+    ))}
+  </nav>
+
+  <dialog id="card-dialog" class="sheet">
+    <canvas id="card-canvas" width="1080" height="1350" aria-label="Share card"></canvas>
+    <p class="hint">Long-press the card to save it, or use the button.</p>
+    <div class="row"><a class="btn" id="card-save" download="mounamozhi-card.png" href="#">Save card</a><button type="button" class="btn ghost" data-action="card-close">Close</button></div>
+  </dialog>
+
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

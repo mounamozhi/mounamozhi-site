@@ -1,0 +1,33 @@
+thinai: kurinji
+answers: strangers-family
+twin: kurunthogai-40
+song: red-earth-rain
+date: 2027-01-03
+readTime: 40 sec
+series: Someone wrote about this before
+sample: true
+lines:
+  ta:
+    - உன் ஊர் எது என்று நான் கேட்கவில்லை,
+    - என் சாதி என்ன என்று நீயும்.
+    - ஒரே மெட்ரோ, இரண்டு நிறுத்தங்கள்.
+    - மழை பெய்த செம்மண் போல
+    - யாரும் கேட்கும் முன்பே கலந்துவிட்டோம்.
+  hi:
+    - तुमने मेरा शहर नहीं पूछा,
+    - मैंने तुम्हारी जाति नहीं।
+    - एक ही मेट्रो, दो स्टेशन।
+    - लाल मिट्टी पर बारिश की तरह
+    - हम घुल गए, किसी के पूछने से पहले।
+  en:
+    - I never asked which town you were from,
+    - you never asked my caste.
+    - One metro, two stops.
+    - Like rain on red earth
+    - we mixed before anyone could ask.
+  rom:
+    - Un oor edhu endru naan ketkavillai,
+    - en saadhi enna endru neeyum.
+    - Ore metro, irandu niruththangal.
+    - Mazhai peidha semman pola
+    - yaarum ketkum munbe kalandhuvittom.

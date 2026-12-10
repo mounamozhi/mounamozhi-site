@@ -1,0 +1,6 @@
+order: 3
+name: { ta: மருதம், hi: मरुतम, en: Marutham, rom: Marutham }
+feeling: { ta: ஊடல், hi: रूठना, en: Sulking, rom: Oodal }
+scene: { ta: seen-ல் விடப்பட்ட மெசேஜ், hi: seen पर छोड़ा मैसेज, en: left on seen, rom: seen-la vidappatta message }
+colour: "#9DB86A"
+ground: "#1E2614"

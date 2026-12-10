@@ -1,0 +1,6 @@
+# Tamil title spelling and language to be confirmed by Mounamozhi
+order: 6
+language: ta
+title: { display: Rudra Kanigai, rom: Rudra Kanigai }
+links:
+  - { shop: Amazon, url: "https://www.amazon.in/dp/933427123X" }

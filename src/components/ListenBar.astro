@@ -1,0 +1,24 @@
+---
+// Plays the reviewed audio for the reader's language. Human reading wins over AI.
+// Only files marked reviewed: true ever reach the page (ear-check before publish).
+import T from './T.astro';
+import { ui } from '../data/i18n';
+interface Track { src: string; voice: 'ai' | 'human'; reader?: string; reviewed: boolean; timings?: number[] }
+interface Props { audio?: { ta?: Track; hi?: Track; en?: Track }; target: string }
+const { audio = {}, target } = Astro.props;
+const ok = (t?: Track) => (t && t.reviewed ? t : undefined);
+const tracks = { ta: ok(audio.ta), hi: ok(audio.hi), en: ok(audio.en) };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const data = JSON.stringify(Object.fromEntries(Object.entries(tracks).filter(([, t]) => t).map(([k, t]) => [k, { ...t, src: base + t!.src }])));
+const any = Object.values(tracks).some(Boolean);
+---
+<div class:list={['listen', { off: !any }]} data-listen={data} data-target={target}>
+  <button type="button" class="round" data-action="listen" aria-label="Listen to this poem" disabled={!any}>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M7 5v14l11-7z" /></svg>
+  </button>
+  <div class="bar">
+    <span>{any ? <><T v={ui.listenTo} ui /> · <T v={ui.voice} ui /></> : <T v={ui.noAudio} ui />}</span>
+    <div class="track"><div class="fillbar"></div></div>
+  </div>
+  <span class="tag voice-tag">AI voice</span>
+</div>

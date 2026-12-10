@@ -1,0 +1,6 @@
+# Tamil title spelling and language to be confirmed by Mounamozhi
+order: 2
+language: ta
+title: { display: Kaakuththan Kathai, rom: Kaakuththan Kathai }
+links:
+  - { shop: Amazon, url: "https://www.amazon.in/dp/9356218129" }

@@ -1,0 +1,12 @@
+---
+// Renders a piece of text in all four language modes. CSS shows only the chosen one.
+import { LANGS, HTML_LANG, SOON, pick, type Text } from '../data/i18n';
+interface Props { v?: Text; as?: string; ui?: boolean; class?: string }
+const { v, as: Tag = 'span', ui = false, class: cls = '' } = Astro.props;
+const parts = LANGS.map((l) => ({ l, ...pick(v, l, ui) }));
+---
+{parts.map((p) => (
+  <Tag class={`l l-${p.l} f-${p.lang} ${cls}`} lang={HTML_LANG[p.lang]}>
+    {p.text}{p.missing && SOON[p.l] && <small class="soon">{SOON[p.l]}</small>}
+  </Tag>
+))}

@@ -1,0 +1,6 @@
+order: 6
+name: { ta: புறம், hi: पुऱम, en: Puram, rom: Puram }
+feeling: { ta: உலகம், hi: दुनिया, en: The world, rom: Ulagam }
+scene: { ta: அலுவலகம், போன், தெரு, hi: दफ़्तर, फ़ोन, सड़क, en: "office, phone, street", rom: "Aluvalagam, phone, theru" }
+colour: "#C9584C"
+ground: "#2A100D"

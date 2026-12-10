@@ -1,0 +1,8 @@
+name = "mounamozhi-replies"
+main = "reply-worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mounamozhi-replies"
+database_id = "fill-in-after-d1-create"

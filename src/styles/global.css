@@ -1,0 +1,195 @@
+/*
+VOICE: quiet, late-night, a friend who asks good questions. The pause is the product.
+IDEA: a palm-leaf page read by lamplight; each thinai is a land you walk into.
+PICTURE: the question itself, huge, on the colour of its land.
+COLOUR and TYPE: ink night ground, cotton text, one thinai accent per page. Anek across three scripts, Noto Serif for reading.
+LAYOUT: one thing per screen, mobile first at 360px; desktop gets more air, not more stuff.
+*/
+:root {
+  --ink: #0F0E0C; --cotton: #EDE6D8; --muted: #9A9385; --soft: #C9C1B2;
+  --card: #1C1A17; --line: #3A362F; --line2: #2A2722;
+  --bg: var(--ink); --fg: var(--cotton);
+  --f-ui: 'Anek Latin', 'Anek Tamil', 'Anek Devanagari', system-ui, sans-serif;
+  color-scheme: dark;
+}
+html[data-mode=morning] {
+  --bg: #F4EFE4; --fg: #1A1814; --muted: #6B6458; --soft: #4A443B;
+  --card: #EAE3D4; --line: #CFC6B4; --line2: #DDD5C4; color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--f-ui); overflow-x: clip; padding-bottom: 88px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.glyph circle { fill: currentColor; }
+.glyph.pulse circle { animation: dot 1.35s infinite; }
+.glyph.pulse circle:nth-child(2) { animation-delay: .45s; } .glyph.pulse circle:nth-child(3) { animation-delay: .9s; }
+@keyframes dot { 0%, 100% { opacity: .3 } 33% { opacity: 1 } }
+
+/* Language switching: every text is rendered four times, CSS shows one. */
+.l { display: none; }
+html[data-lang=ta] .l-ta, html[data-lang=hi] .l-hi, html[data-lang=en] .l-en, html[data-lang=rom] .l-rom { display: revert; }
+.l-ta-only, .l-hi-only, .l-lat-only { display: none; }
+html[data-lang=ta] .l-ta-only, html[data-lang=hi] .l-hi-only, html[data-lang=en] .l-lat-only, html[data-lang=rom] .l-lat-only { display: inline; }
+.f-ta { font-family: 'Anek Tamil', var(--f-ui); }
+.f-hi { font-family: 'Anek Devanagari', var(--f-ui); }
+.f-en, .f-rom { font-family: 'Anek Latin', var(--f-ui); }
+.soon { display: block; margin-top: 6px; font: 12px/1.3 var(--f-ui); color: var(--muted); }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 20; height: 60px; padding: 0 max(4vw, 14px); display: flex; align-items: center; justify-content: space-between; background: color-mix(in srgb, var(--ground, var(--bg)) 88%, transparent); backdrop-filter: blur(8px); }
+html[data-mode=morning] .top { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+.mark { display: flex; align-items: center; gap: 10px; color: var(--fg); }
+.word { font-weight: 600; font-size: 18px; }
+.word[lang=ta] { font-family: 'Anek Tamil'; } .word[lang=hi] { font-family: 'Anek Devanagari'; }
+.right { display: flex; align-items: center; gap: 6px; }
+.langs { display: flex; gap: 2px; background: color-mix(in srgb, var(--fg) 8%, transparent); border-radius: 999px; padding: 3px; }
+.lk { all: unset; cursor: pointer; min-width: 40px; height: 38px; display: grid; place-items: center; border-radius: 999px; font-size: 15px; font-family: 'Anek Tamil', 'Anek Devanagari', 'Anek Latin'; }
+html[data-lang=ta] .lk-ta, html[data-lang=hi] .lk-hi, html[data-lang=en] .lk-en, html[data-lang=rom] .lk-rom { background: var(--fg); color: var(--bg); }
+.langs { position: relative; }
+@media (max-width: 520px) {
+  .langs { background: none; padding: 0; }
+  .langs .lk { display: none; border: 1px solid var(--line); }
+  html[data-lang=ta] .lk-ta, html[data-lang=hi] .lk-hi, html[data-lang=en] .lk-en, html[data-lang=rom] .lk-rom { display: grid; }
+  .langs.open { position: absolute; top: 56px; right: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px; gap: 4px; }
+  .langs.open .lk { display: grid; border: 0; }
+  .right { position: relative; }
+}
+.menu-btn { all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; }
+.menu-btn path, .tabs path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tabs .fill { fill: currentColor; stroke: none; }
+.drawer { position: fixed; top: 60px; right: max(4vw, 14px); z-index: 30; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; min-width: 220px; }
+.drawer[hidden] { display: none; }
+.drawer a, .drawer button { all: unset; cursor: pointer; padding: 12px 14px; border-radius: 10px; min-height: 24px; }
+.drawer a:hover, .drawer button:hover { background: var(--line2); }
+
+/* Bottom tabs: four only */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: 72px; background: var(--bg); border-top: 1px solid var(--line2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; }
+.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); }
+.tabs a.on { color: var(--fg); }
+@media (min-width: 900px) { .tabs { left: 50%; right: auto; transform: translateX(-50%); width: 520px; bottom: 16px; border: 1px solid var(--line2); border-radius: 20px; } }
+
+/* Mounam mode hides both bars. */
+html.mounam .top, html.mounam .tabs, html.mounam .mini, html.mounam .chrome { display: none !important; }
+
+/* Mini player */
+.mini { position: fixed; left: 8px; right: 8px; bottom: 80px; z-index: 19; height: 62px; border-radius: 16px; background: var(--mini-bg, #221D38); display: flex; align-items: center; gap: 12px; padding: 0 10px 0 14px; color: #EDE6D8; }
+.mini[hidden] { display: none; }
+@media (min-width: 900px) { .mini { left: 50%; right: auto; transform: translateX(-50%); width: 520px; bottom: 96px; } }
+.mini-text { flex: 1; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.mini-title, .mini-lyric { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-title { font-size: 14px; } .mini-lyric { font-size: 13px; opacity: .85; font-family: 'Noto Serif Tamil', 'Noto Serif Devanagari', serif; }
+.round { all: unset; cursor: pointer; width: 44px; height: 44px; flex: none; border-radius: 22px; background: #EDE6D8; display: grid; place-items: center; }
+.round path { fill: #0F0E0C; }
+.round .i-play, .playing .round .i-pause { display: inline; } .round .i-pause, .playing .round .i-play { display: none; }
+
+/* Building blocks */
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 max(5vw, 20px); }
+.hero { background: var(--ground); color: #EDE6D8; padding: 36px 0 32px; }
+html[data-mode=morning] .hero { background: color-mix(in srgb, var(--ground) 14%, var(--bg)); color: var(--fg); }
+.eyebrow { font-size: 13px; color: var(--accent); margin: 0 0 14px; }
+html[data-mode=morning] .eyebrow { color: color-mix(in srgb, var(--accent) 55%, #000); }
+.big { margin: 0; font-weight: 500; font-size: clamp(30px, 8vw, 46px); line-height: 1.28; text-wrap: balance; }
+.sub { margin: 14px 0 0; font-size: 16px; color: var(--soft); }
+.hero .sub { color: color-mix(in srgb, currentColor 75%, transparent); }
+.btn { all: unset; cursor: pointer; box-sizing: border-box; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.hero .btn { background: #EDE6D8; color: #0F0E0C; }
+html[data-mode=morning] .hero .btn { background: var(--fg); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 400; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.meta { font-size: 13px; color: var(--muted); }
+.tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.sheet-section { background: var(--bg); border-radius: 24px 24px 0 0; margin-top: -18px; position: relative; padding: 28px 0 20px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; background: var(--card); }
+.card.line { background: transparent; border: 1px solid var(--line); }
+.card .who { font-size: 12px; color: var(--accent); }
+html[data-mode=morning] .card .who { color: var(--muted); }
+.verse { font-family: 'Noto Serif Tamil', 'Noto Serif Devanagari', serif; font-size: 18px; line-height: 1.75; }
+.verse .f-en, .verse .f-rom { font-family: 'Anek Latin', sans-serif; }
+.verse .f-hi { font-family: 'Noto Serif Devanagari', serif; }
+.verse .f-ta { font-family: 'Noto Serif Tamil', serif; }
+.h2 { font-size: 13px; color: var(--muted); margin: 0 0 12px; font-weight: 400; }
+.section { padding-top: 26px; padding-bottom: 26px; }
+
+/* Reply box */
+.reply { display: flex; flex-direction: column; gap: 10px; background: var(--card); padding: 18px; border-radius: 18px; }
+.reply label { display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.reply textarea, .reply input { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); padding: 12px 14px; font: 16px/1.5 'Anek Tamil', 'Anek Devanagari', 'Anek Latin', sans-serif; resize: vertical; }
+.reply textarea { min-height: 84px; }
+.reply .more[hidden] { display: none; }
+.reply .done { font-size: 17px; }
+.reply .count { font-size: 12px; color: var(--muted); text-align: right; }
+
+/* Poem */
+.poem { font-size: 21px; line-height: 1.8; display: flex; flex-direction: column; }
+.poem .ln { display: block; transition: opacity .8s ease; }
+.poem.speaking .ln { opacity: .4; } .poem.speaking .ln.now { opacity: 1; }
+html.mounam .poem { padding-top: 26vh; }
+html.mounam .poem .ln { opacity: 0; } html.mounam .poem .ln.shown { opacity: 1; }
+.back-silent { display: none; } html.mounam .back-silent { display: flex; margin: 40px auto 0; }
+.listen { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.listen .bar { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.listen .track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 30%, transparent); overflow: hidden; }
+.listen .fillbar { height: 3px; width: 0; background: var(--accent); transition: width .3s linear; }
+.listen.off { opacity: .6; } .listen.off .voice-tag { display: none; }
+.next { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); font-size: 16px; }
+.next svg path { fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* Thinai tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { min-height: 168px; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: var(--g); color: #EDE6D8; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); transition: transform .3s ease; }
+.tile:hover { transform: translateY(-2px); }
+.tile .name { font-size: 24px; font-weight: 500; color: var(--c); }
+.tile .mood { font-size: 13px; opacity: .8; }
+.tile .q { font-size: 15px; line-height: 1.4; }
+
+/* Then and now */
+.split { position: relative; height: 360px; border-radius: 20px; overflow: hidden; margin-top: 16px; }
+.split .side { position: absolute; inset: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.split .now-side { background: var(--ground); color: #EDE6D8; }
+.split .then-side { background: #2B1A0E; color: #EDE6D8; opacity: var(--then, 0); pointer-events: none; transition: opacity .15s linear; }
+.split.show-then .then-side { pointer-events: auto; }
+.split .then-side .who { color: #E2A878; }
+.split .who { font-size: 12px; } .split .now-side .who { color: var(--accent); }
+.slider { width: 100%; height: 44px; accent-color: var(--fg); }
+.chip { background: none; cursor: pointer; color: inherit; font-family: inherit; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); display: inline-flex; align-items: center; font-size: 14px; }
+
+/* Listen */
+.tempos { display: flex; gap: 8px; flex-wrap: wrap; }
+.tempo { all: unset; cursor: pointer; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; display: inline-flex; align-items: center; }
+.tempo[aria-pressed=true] { background: var(--fg); color: var(--bg); }
+.track-row { all: unset; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; }
+.track-row:hover, .track-row.cur { background: var(--card); }
+.track-row .sw { width: 48px; height: 48px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--c); }
+.track-row .sw path { fill: #0F0E0C; }
+.track-row .tt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.lyrics { font-family: 'Noto Serif Tamil', serif; }
+
+/* Commons */
+.finish-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.qrow { display: flex; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line2); }
+.qrow .dotc { width: 10px; height: 10px; border-radius: 5px; flex: none; background: var(--c); }
+.qrow .qt { flex: 1; }
+
+/* Shelf */
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 640px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.book { display: flex; flex-direction: column; gap: 10px; }
+.cover { aspect-ratio: 2 / 3; border-radius: 6px 14px 14px 6px; background: linear-gradient(100deg, rgba(0,0,0,.35), transparent 12%), var(--c, #3A362F); padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; color: #EDE6D8; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.cover .bt { font-size: 19px; line-height: 1.2; font-weight: 600; }
+
+/* Card dialog */
+.sheet { border: 0; border-radius: 20px; padding: 16px; background: var(--card); color: var(--fg); max-width: min(92vw, 440px); }
+.sheet::backdrop { background: rgba(0,0,0,.7); }
+.sheet canvas { width: 100%; height: auto; border-radius: 12px; display: block; }
+.sheet .hint { font-size: 13px; color: var(--muted); }
+
+.sample-note { font-size: 12px; color: var(--muted); padding: 20px 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

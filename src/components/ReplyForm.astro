@@ -1,0 +1,21 @@
+---
+// No login to start typing. Name is asked only after they write something.
+// Replies go to a hold-for-review inbox (server/reply-worker.js); nothing appears publicly until picked.
+import T from './T.astro';
+import { ui } from '../data/i18n';
+interface Props { question: string; compact?: boolean }
+const { question } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_REPLY_ENDPOINT ?? '';
+---
+<form class="reply" data-reply data-endpoint={endpoint} data-question={question}>
+  <label>
+    <T v={ui.yourAnswer} ui />
+    <textarea name="text" maxlength="280" required rows="3"></textarea>
+  </label>
+  <div class="meta"><T v={ui.noLogin} ui /></div>
+  <div class="more" hidden>
+    <label><span class="meta"><T v={ui.handle} ui /></span><input name="handle" maxlength="40" autocomplete="nickname" /></label>
+  </div>
+  <div class="row"><button class="btn" type="submit"><T v={ui.send} ui /></button><span class="status meta" role="status"></span></div>
+  <p class="done" hidden><T v={ui.thanks} ui /></p>
+</form>

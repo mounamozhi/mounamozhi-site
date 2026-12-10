@@ -1,0 +1,57 @@
+---
+// Home is this week's question. Nothing else competes with it.
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import ReplyForm from '../components/ReplyForm.astro';
+import { ui } from '../data/i18n';
+import { featuredQuestion, questionsByDate, thinaiOf, poemsFor, classicsFor, answersFor } from '../data/load';
+
+const q = await featuredQuestion();
+const land = await thinaiOf(q.data.thinai.id);
+const [poem] = await poemsFor(q.id);
+const [classic] = await classicsFor(q.id);
+const [reader] = await answersFor(q.id);
+const last = (await questionsByDate()).find((x) => x.id !== q.id);
+---
+<Base title={q.data.text.en ?? 'This week'} ground={land.data.ground} accent={land.data.colour} nav="q">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><T v={ui.week} ui /> · <T v={land.data.name} /></p>
+      <h1 class="big"><T v={q.data.text} /></h1>
+      <p class="sub l-ta-only">{q.data.text.en}</p>
+      <div class="row" style="margin-top:24px">
+        <a class="btn" href="#answer"><T v={ui.answerCta} ui /></a>
+      </div>
+      <p class="meta" style="margin-top:14px;color:inherit;opacity:.75">{q.data.answerCount} <T v={ui.answered} ui /></p>
+    </div>
+  </section>
+  <section class="sheet-section">
+    <div class="wrap stack">
+      <h2 class="h2"><T v={ui.threeAnswers} ui /></h2>
+      {poem && (
+        <a class="card" href={`/p/${poem.id}/`}>
+          <span class="who">MOUNAMOZHI · {poem.data.readTime}</span>
+          <span class="verse"><T v={{ ta: poem.data.lines.ta.slice(0, 2).join(' / '), hi: poem.data.lines.hi?.slice(0, 2).join(' / '), en: poem.data.lines.en?.slice(0, 2).join(' / '), rom: poem.data.lines.rom?.slice(0, 2).join(' / ') }} /> …</span>
+        </a>
+      )}
+      {classic && (
+        <a class="card" href={`/then-now/${classic.id}/`}>
+          <span class="who">{classic.data.work.toUpperCase()} {classic.data.number} · <T v={ui.yearsAgo} ui /></span>
+          <span class="verse">{classic.data.lines.slice(-2).map((l) => <>{l}<br /></>)}</span>
+        </a>
+      )}
+      {reader ? (
+        <a class="card line" href="/ambalam/">
+          <span class="who"><T v={ui.aReader} ui /> · {reader.data.handle}</span>
+          <span>"{reader.data.text}"</span>
+        </a>
+      ) : <p class="meta"><T v={ui.empty} ui /></p>}
+      <div id="answer"><ReplyForm question={q.id} /></div>
+      {last && (
+        <a class="next" href="/ambalam/"><span><span class="meta"><T v={ui.lastWeek} ui /></span><br /><T v={last.data.text} /></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a>
+      )}
+      {q.data.sample && <p class="sample-note">Sample question and answers. Real ones go in through the editor.</p>}
+    </div>
+  </section>
+</Base>

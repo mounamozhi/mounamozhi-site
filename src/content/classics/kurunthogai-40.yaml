@@ -1,0 +1,34 @@
+work: Kurunthogai
+number: "40"
+language: ta
+thinai: kurinji
+answers: strangers-family
+source: Kurunthogai, poem 40 (Sangam anthology). Check the line text against the edition you cite before launch.
+poet:
+  ta: செம்புலப் பெயல்நீரார்
+  hi: सेम्बुलप्पेयलनीरार
+  en: Sembulappeyalneerar
+  rom: Sembulappeyalneerar
+lines:
+  - யாயும் ஞாயும் யாரா கியரோ
+  - எந்தையும் நுந்தையும் எம்முறைக் கேளிர்
+  - யானும் நீயும் எவ்வழி அறிதும்
+  - செம்புலப் பெயல்நீர் போல
+  - அன்புடை நெஞ்சம் தாம்கலந் தனவே
+rom:
+  - Yaayum nyaayum yaaraa giyaro
+  - Endhaiyum nundhaiyum emmuraik kelir
+  - Yaanum neeyum evvazhi aridhum
+  - Sembulap peyalneer pola
+  - Anbudai nenjam thaamkalan dhanave
+meaning:
+  en: "What was my mother to yours? How is my father kin to yours? How did you and I ever know each other? Like rain falling on red earth, our loving hearts have mixed into one."
+  hi: "मेरी माँ तुम्हारी माँ की क्या थीं? मेरे पिता तुम्हारे पिता के क्या लगते हैं? तुम और मैं एक-दूसरे को कैसे जानते? लाल मिट्टी पर गिरी बारिश की तरह, प्रेम भरे दिल आपस में घुल गए।"
+context:
+  en: "The poet is known only by this poem's image. Nobody remembers the real name, only the rain on red earth."
+  ta: "இந்தக் கவிஞரின் பெயரே இந்தக் கவிதையின் உவமை. உண்மைப் பெயர் யாருக்கும் தெரியாது."
+alsoAcrossIndia:
+  - label: कबीर
+    note: pair to be chosen and cited by the content team
+  - label: Basavanna
+    note: pair to be chosen and cited by the content team

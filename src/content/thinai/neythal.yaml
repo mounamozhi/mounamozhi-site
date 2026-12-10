@@ -1,0 +1,6 @@
+order: 4
+name: { ta: நெய்தல், hi: नेय्दल, en: Neythal, rom: Neythal }
+feeling: { ta: இரங்கல், hi: विरह, en: Pining, rom: Irangal }
+scene: { ta: விமான நிலைய வருகை வாசல், hi: एयरपोर्ट का अराइवल गेट, en: the arrivals gate, rom: Vimaana nilaiya varugai vaasal }
+colour: "#7FA9BD"
+ground: "#142229"

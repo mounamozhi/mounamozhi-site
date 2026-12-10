@@ -1,0 +1,10 @@
+thinai: mullai
+tempo: walk
+duration: "2:48"
+poem: three-dots
+credit: "Words by Mounamozhi. Music made with an AI tool (name it here once chosen)."
+sample: true
+title: { ta: மூன்று புள்ளிகள், en: Three dots, rom: Moondru pulligal }
+lyrics:
+  ta: [typing… என்று, மூன்று புள்ளிகள், ஒரு யுகம், அந்த மூன்றுக்குள்]
+  rom: [typing… endru, moondru pulligal, Oru yugam, andha moondrukkul]

@@ -1,0 +1,21 @@
+thinai: paalai
+answers: left-behind
+date: 2026-11-29
+readTime: 20 sec
+sample: true
+lines:
+  ta:
+    - ஆறு மணி பஸ்ஸில்
+    - அம்மா கட்டிய இட்லி
+    - இன்னும் சூடாக இருந்தது.
+    - ஊர் தான் ஆறிப்போனது.
+  en:
+    - On the 6 am bus
+    - the idlis amma packed
+    - were still warm.
+    - It was the town that went cold.
+  rom:
+    - Aaru mani bus-il
+    - amma kattiya idli
+    - innum soodaaga irundhadhu.
+    - Oor thaan aaripponadhu.

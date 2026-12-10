@@ -1,0 +1,27 @@
+---
+// Read first, buy later. Only the book links carry over from the old site.
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../data/i18n';
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+const tones = ['#2A100D', '#221D38', '#18241D', '#142229', '#2B1A0E', '#1E2614'];
+---
+<Base title="Shelf">
+  <div class="wrap section stack">
+    <h1 class="big" style="font-size:34px"><T v={ui.shelf} ui /></h1>
+    <div class="books">
+      {books.map((b, i) => (
+        <div class="book">
+          <div class="cover" style={`--c:${tones[i % tones.length]}`}>
+            <span class="bt">{b.data.title.ta ?? b.data.title.display}</span>
+            <span class="meta" style="color:#C9C1B2">mounamozhi</span>
+          </div>
+          {b.data.tagline && <span class="meta">{b.data.tagline}</span>}
+          <div class="row" style="gap:6px">{b.data.links.map((l) => <a class="chip" href={l.url} rel="noopener" target="_blank"><T v={ui.buy} ui />&nbsp;{l.shop}</a>)}</div>
+        </div>
+      ))}
+    </div>
+    <p class="sample-note">Covers are stand-ins. Free poems per book and the question each book asks are still to be added. Tamil titles to be confirmed.</p>
+  </div>
+</Base>

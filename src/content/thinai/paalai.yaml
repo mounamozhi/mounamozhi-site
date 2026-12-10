@@ -1,0 +1,6 @@
+order: 5
+name: { ta: பாலை, hi: पालै, en: Paalai, rom: Paalai }
+feeling: { ta: பிரிவு, hi: बिछड़ना, en: Leaving, rom: Pirivu }
+scene: { ta: காலை ஆறு மணி பஸ், hi: सुबह छह बजे की बस, en: the 6 am bus, rom: Kaalai aaru mani bus }
+colour: "#D98A50"
+ground: "#2B1A0E"

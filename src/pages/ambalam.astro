@@ -1,0 +1,53 @@
+---
+// The commons: proof the conversation is real. Open questions, the collective poem, Finish the line.
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { ui } from '../data/i18n';
+import { questionsByDate } from '../data/load';
+const qs = (await questionsByDate()).filter((q) => q.data.open);
+const lands = Object.fromEntries((await getCollection('thinai')).map((t) => [t.id, t]));
+const coll = (await getCollection('collective')).sort((a, b) => b.id.localeCompare(a.id))[0];
+const collLand = coll ? (await getEntry(coll.data.thinai))! : undefined;
+const picked = await getCollection('answers');
+---
+<Base title="Commons" nav="commons">
+  <div class="wrap section stack" style="gap:22px">
+    <div>
+      <h1 class="big" style="font-size:34px"><T v={ui.commons} ui /></h1>
+      <p class="sub"><T v={ui.together} ui /></p>
+    </div>
+    {coll && collLand && (
+      <section class="card" style={`background:${collLand.data.ground};color:#EDE6D8`}>
+        <span class="who" style={`color:${collLand.data.colour}`}><T v={ui.collective} ui /> · {coll.data.month} · <T v={collLand.data.name} /></span>
+        <div class="verse" style="font-size:20px">{coll.data.lines.map((l) => <>{l}<br /></>)}</div>
+        <span class="meta" style="color:#C9C1B2">Lines by {coll.data.names.join(', ')} and {coll.data.others} others{coll.data.sample && ' · sample'}</span>
+      </section>
+    )}
+    <section class="card line" data-finish data-answer="1">
+      <span class="who"><T v={ui.finish} ui /></span>
+      <div class="verse" style="font-size:20px">செம்புலப் பெயல்நீர் போல<br />அன்புடை நெஞ்சம் ______</div>
+      <div class="finish-opts">
+        <button type="button" class="chip" data-action="finish" data-i="0">பிரிந்தனவே</button>
+        <button type="button" class="chip" data-action="finish" data-i="1">தாம்கலந் தனவே</button>
+        <button type="button" class="chip" data-action="finish" data-i="2">காத்திருந்தனவே</button>
+      </div>
+      <p class="finish-out" hidden style="margin:0">Kurunthogai 40 ends "தாம்கலந் தனவே": the loving hearts have mixed, like rain into red earth. <a href="/then-now/kurunthogai-40/" style="text-decoration:underline">See it beside a new poem</a></p>
+      <span class="meta"><T v={ui.nothingSaved} ui /></span>
+    </section>
+    {picked.length > 0 && (
+      <section class="stack">
+        {picked.map((a) => <div class="card line"><span class="who">{a.data.handle}</span><span lang={a.data.lang === 'rom' ? 'ta-Latn' : a.data.lang}>"{a.data.text}"</span></div>)}
+      </section>
+    )}
+    <section>
+      <h2 class="h2"><T v={ui.openQs} ui /></h2>
+      {qs.map((q) => (
+        <a class="qrow" href={q.data.featured ? '/#answer' : `/thinai/${q.data.thinai.id}/`} style={`--c:${lands[q.data.thinai.id].data.colour}`}>
+          <span class="dotc"></span><span class="qt"><T v={q.data.text} /></span><span class="meta">{q.data.answerCount}</span>
+        </a>
+      ))}
+    </section>
+    <p class="sample-note">Collective poem, reader lines and counts are samples.</p>
+  </div>
+</Base>

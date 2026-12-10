@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { ui } from '../../data/i18n';
+import { allThinai, questionsByDate } from '../../data/load';
+const lands = await allThinai();
+const qs = await questionsByDate();
+---
+<Base title="Moods" nav="moods">
+  <div class="wrap section">
+    <h1 class="big" style="font-size:clamp(28px,7vw,40px);margin-bottom:22px"><T v={ui.pickMood} ui /></h1>
+    <div class="tiles">
+      {lands.map((t) => { const q = qs.find((x) => x.data.thinai.id === t.id); return (
+        <a class="tile" href={`/thinai/${t.id}/`} style={`--g:${t.data.ground};--c:${t.data.colour}`}>
+          <span><span class="name"><T v={t.data.name} /></span><br /><span class="mood"><T v={t.data.feeling} /> · <T v={t.data.scene} /></span></span>
+          {q && <span class="q"><T v={q.data.text} /></span>}
+        </a>
+      ); })}
+    </div>
+  </div>
+</Base>

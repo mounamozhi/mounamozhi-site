@@ -1,0 +1,6 @@
+order: 1
+name: { ta: குறிஞ்சி, hi: कुऱिंजी, en: Kurinji, rom: Kurinji }
+feeling: { ta: கூடல், hi: मिलन, en: Union, rom: Koodal }
+scene: { ta: நள்ளிரவு மொட்டைமாடி, hi: आधी रात की छत, en: the midnight terrace, rom: Nalliravu mottaimaadi }
+colour: "#8E80C9"
+ground: "#221D38"

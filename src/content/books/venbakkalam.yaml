@@ -1,0 +1,6 @@
+# Tamil title spelling and language to be confirmed by Mounamozhi
+order: 3
+language: ta
+title: { display: Venbakkalam, rom: Venbakkalam, en: Arena of Venbas }
+links:
+  - { shop: Amazon, url: "https://www.amazon.in/dp/9356214786" }

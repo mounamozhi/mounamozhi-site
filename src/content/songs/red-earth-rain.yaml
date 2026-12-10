@@ -1,0 +1,10 @@
+thinai: kurinji
+tempo: slow
+duration: "3:12"
+poem: one-metro
+credit: "Words by Mounamozhi. Music made with an AI tool (name it here once chosen)."
+sample: true
+title: { ta: செம்மண் மழை, hi: लाल मिट्टी की बारिश, en: Rain on red earth, rom: Semman mazhai }
+lyrics:
+  ta: [உன் ஊர் எது என்று நான் கேட்கவில்லை, என் சாதி என்ன என்று நீயும், ஒரே மெட்ரோ இரண்டு நிறுத்தங்கள், மழை பெய்த செம்மண் போல]
+  rom: [Un oor edhu endru naan ketkavillai, en saadhi enna endru neeyum, Ore metro irandu niruththangal, Mazhai peidha semman pola]

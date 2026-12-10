@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../data/i18n';
+import { allThinai, questionsByDate } from '../../data/load';
+
+export async function getStaticPaths() {
+  return (await allThinai()).map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const qs = (await questionsByDate()).filter((q) => q.data.thinai.id === t.id);
+const poems = (await getCollection('poems')).filter((p) => p.data.thinai.id === t.id);
+const songs = (await getCollection('songs')).filter((s) => s.data.thinai.id === t.id);
+const classics = (await getCollection('classics')).filter((c) => c.data.thinai.id === t.id);
+---
+<Base title={t.data.name.en ?? t.data.name.ta} ground={t.data.ground} accent={t.data.colour} nav="moods">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><T v={t.data.feeling} /> · <T v={t.data.scene} /></p>
+      <h1 class="big"><T v={t.data.name} /></h1>
+      {qs.map((q) => <p class="sub" style="font-size:20px"><a href={q.data.featured ? '/#answer' : '/ambalam/'}><T v={q.data.text} /></a></p>)}
+    </div>
+  </section>
+  <section class="sheet-section">
+    <div class="wrap stack">
+      {poems.length === 0 && songs.length === 0 && <p class="meta"><T v={ui.empty} ui /></p>}
+      {poems.map((p) => (
+        <a class="card" href={`/p/${p.id}/`}>
+          <span class="who">MOUNAMOZHI · {p.data.readTime}{p.data.sample && ' · sample'}</span>
+          <span class="verse"><T v={{ ta: p.data.lines.ta.join(' / '), hi: p.data.lines.hi?.join(' / '), en: p.data.lines.en?.join(' / '), rom: p.data.lines.rom?.join(' / ') }} /></span>
+        </a>
+      ))}
+      {classics.map((c) => (
+        <a class="card line" href={`/then-now/${c.id}/`}>
+          <span class="who">{c.data.work} {c.data.number} · <T v={ui.yearsAgo} ui /></span>
+          <span class="verse">{c.data.lines.slice(-2).join(' / ')}</span>
+        </a>
+      ))}
+      {songs.map((s) => (
+        <a class="next" href="/listen/"><span>♪ <T v={s.data.title} /> <span class="meta">· {s.data.duration}</span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a>
+      ))}
+    </div>
+  </section>
+</Base>

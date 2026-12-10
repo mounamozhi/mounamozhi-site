@@ -1,0 +1,8 @@
+---
+// ஃ drawn as geometry: three equal dots. Reads as Tamil to Tamil eyes, as "…" to everyone else.
+interface Props { size?: number; pulse?: boolean; label?: string }
+const { size = 22, pulse = false, label } = Astro.props;
+---
+<svg class:list={['glyph', { pulse }]} width={size} height={size} viewBox="0 0 96 96" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <circle cx="48" cy="22" r="12" /><circle cx="24" cy="70" r="12" /><circle cx="72" cy="70" r="12" />
+</svg>

@@ -1,0 +1,25 @@
+---
+// The voice, not a person. No photo, no bio, no follower count.
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Glyph from '../components/Glyph.astro';
+import { ui } from '../data/i18n';
+const manifesto = [
+  { ta: 'மௌனமொழி ஒரு குரல். ஒரு மனிதர் இல்லை.', hi: 'मौनमोऴि एक आवाज़ है, कोई एक इंसान नहीं।', en: 'Mounamozhi is a voice, not a person.', rom: 'Mounamozhi oru kural. Oru manidhar illai.' },
+  { ta: 'நாங்கள் பதில் சொல்வதில்லை. கேள்வி கேட்கிறோம்.', hi: 'हम जवाब नहीं देते, सवाल पूछते हैं।', en: "We don't hand out answers. We ask.", rom: 'Naangal badhil solvadhillai. Kelvi ketkirom.' },
+  { ta: 'பதில் நம் எல்லோரிடமும் இருக்கிறது: உங்களிடம், ஒரு அந்நியரிடம், 2,000 வருஷத்துக்கு முந்தைய ஒரு கவிஞரிடம்.', hi: 'जवाब हम सबके पास है: तुम्हारे पास, किसी अजनबी के पास, दो हज़ार साल पुराने किसी कवि के पास।', en: 'The answer is with all of us: you, a stranger, a poet from 2,000 years ago.', rom: 'Badhil nam ellorkidamum irukkiradhu: ungalidam, oru anniyaridam, 2,000 varushaththukku mundhaiya oru kavignaridam.' },
+];
+---
+<Base title="Who is Mounamozhi?">
+  <div class="wrap section stack" style="gap:24px">
+    <Glyph size={72} pulse label="Mounamozhi glyph, three dots" />
+    <h1 class="big" style="font-size:34px"><T v={ui.who} ui /></h1>
+    {manifesto.map((m) => <p style="font-size:21px;line-height:1.5;margin:0"><T v={m} /></p>)}
+    <p class="meta">Draft manifesto lines. The Tamil and Hindi need a native writer's polish before launch.</p>
+    <section id="letter" class="reply">
+      <label><T v={ui.letterLine} ui /><input type="email" name="email" placeholder="you@example.com" autocomplete="email" disabled /></label>
+      <button class="btn" type="button" disabled>Coming after the privacy check</button>
+      <p class="meta" style="margin:0">Sign-up stays off until the newsletter tool is chosen and the DPDP Act check is done.</p>
+    </section>
+  </div>
+</Base>

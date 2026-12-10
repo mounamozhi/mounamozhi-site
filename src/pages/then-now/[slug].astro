@@ -1,0 +1,51 @@
+---
+// The "someone wrote this before" moment, made physical with a drag.
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import PoemLines from '../../components/PoemLines.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { ui } from '../../data/i18n';
+
+export async function getStaticPaths() {
+  return (await getCollection('classics')).map((c) => ({ params: { slug: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const land = (await getEntry(c.data.thinai))!;
+const now = (await getCollection('poems')).find((p) => p.data.twin?.id === c.id);
+const q = c.data.answers ? await getEntry(c.data.answers) : undefined;
+---
+<Base title={`${c.data.work} ${c.data.number ?? ''}`} ground={land.data.ground} accent={land.data.colour} nav="q">
+  <div class="wrap section">
+    <p class="eyebrow"><T v={ui.thenNow} ui /></p>
+    <h1 class="big" style="font-size:clamp(24px,6vw,32px)"><T v={ui.someoneBefore} ui /></h1>
+    <div class="split" data-split>
+      <div class="side now-side">
+        <span class="who"><T v={ui.now} ui /> · MOUNAMOZHI{now?.data.sample && ' · sample'}</span>
+        {now ? <PoemLines lines={now.data.lines} /> : <p class="meta">—</p>}
+      </div>
+      <div class="side then-side">
+        <span class="who"><T v={ui.then} ui /> · {c.data.work} {c.data.number} · <T v={c.data.poet} /></span>
+        <div class="verse">
+          <div class="l l-ta l-hi l-en" lang={c.data.language}>{c.data.lines.map((l) => <span class="ln" style="display:block">{l}</span>)}</div>
+          <div class="l l-rom f-rom" lang="ta-Latn">{(c.data.rom ?? c.data.lines).map((l) => <span class="ln" style="display:block">{l}</span>)}</div>
+        </div>
+        <div style="font-size:14px;line-height:1.55;opacity:.9"><T v={{ ta: c.data.meaning.ta ?? c.data.meaning.en ?? '', ...c.data.meaning, rom: c.data.meaning.en }} /></div>
+      </div>
+    </div>
+    <label style="display:block;margin-top:12px">
+      <span class="row" style="justify-content:space-between;font-size:14px"><T v={ui.now} ui /><span class="meta"><T v={ui.drag} ui /></span><T v={ui.then} ui /></span>
+      <input class="slider" type="range" min="0" max="100" value="30" data-action="split" aria-label="Slide between now and then" />
+    </label>
+    {c.data.context && <p class="meta"><T v={{ ta: c.data.context.ta ?? c.data.context.en ?? '', ...c.data.context }} /></p>}
+    <p class="meta" style="font-size:12px">Source: {c.data.source}</p>
+    {c.data.alsoAcrossIndia.length > 0 && (
+      <div class="section" style="padding-bottom:8px">
+        <h2 class="h2"><T v={ui.acrossIndia} ui /></h2>
+        <div class="row">{c.data.alsoAcrossIndia.map((a) => <span class="chip" title={a.note}>{a.label}</span>)}<span class="chip">+</span></div>
+        <p class="meta" style="font-size:12px">Pairs from Kabir and Basavanna are placeholders until the content team picks and cites them.</p>
+      </div>
+    )}
+    {q && <p style="font-size:19px;margin:22px 0 12px"><T v={q.data.text} /></p>}
+    <a class="btn" href={now ? `/p/${now.id}/#answer` : '/#answer'} style="width:100%"><T v={ui.yourTurn} ui /></a>
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { LANGS, HTML_LANG, SOON, type Lang } from '../data/i18n';
+interface Props { lines: Partial<Record<Lang, string[]>>; id?: string }
+const { lines, id } = Astro.props;
+const pickLines = (l: Lang) => {
+  if (lines[l]?.length) return { arr: lines[l]!, lang: l, missing: false };
+  if (l === 'rom') return { arr: lines.ta!, lang: 'ta' as Lang, missing: false };
+  if (lines.rom?.length) return { arr: lines.rom, lang: 'rom' as Lang, missing: true };
+  return { arr: lines.ta!, lang: 'ta' as Lang, missing: true };
+};
+---
+<div class="verse poem" id={id}>
+  {LANGS.map((l) => { const p = pickLines(l); return (
+    <div class={`l l-${l} f-${p.lang}`} lang={HTML_LANG[p.lang]} data-lines>
+      {p.arr.map((t) => <span class="ln">{t}</span>)}
+      {p.missing && <small class="soon">{SOON[l]}</small>}
+    </div>
+  ); })}
+</div>
